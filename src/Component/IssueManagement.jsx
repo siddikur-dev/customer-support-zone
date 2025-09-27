@@ -1,6 +1,7 @@
 import React from "react";
 import IssueCard from "./IssueCard";
 import toast from "react-hot-toast";
+import { addCartToLs, getCartFromLs } from "../Utility/localStorage";
 
 const IssueManagement = ({
   issues,
@@ -9,8 +10,18 @@ const IssueManagement = ({
   history,
   resolved,
 }) => {
+  
+    const getCartFromLS = getCartFromLs();
+    console.log(getCartFromLS);
   const handleSelect = (issue) => {
     addToHistory(issue);
+    const storedCart = [];
+    const singleIssue = issues.find((issueId) => issueId.id === issue.id);
+    if (singleIssue) {
+      storedCart.push(singleIssue);
+    }
+    console.log("storedCart", storedCart);
+    console.log(singleIssue);
     toast("In-Progress ", {
       style: {
         background: "#10b981",
@@ -42,7 +53,10 @@ const IssueManagement = ({
               <IssueCard
                 key={issue.id}
                 issue={issue}
-                onSelect={() => handleSelect(issue)}
+                onSelect={() => {
+                  handleSelect(issue); 
+                  addCartToLs(issue.id); 
+                }}
               />
             ))}
           </div>

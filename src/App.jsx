@@ -19,6 +19,8 @@ function App() {
       setIssues(data);
     };
     fetchData();
+
+   
   }, []);
 
   // In Progress
